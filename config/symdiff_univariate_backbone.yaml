@@ -1,0 +1,50 @@
+# Upgraded strictly-univariate (K=1) Timestamp-Conditioned Residual Diffusion Backbone for SymDiff-TS v2.
+# Matches MCD-TSF's univariate input & calendar timestamp encoding while preserving exact residual anchoring.
+train:
+  epochs: 50
+  batch_size: 32
+  itr_per_epoch: 1000000
+  lr: 0.001
+  weight_decay: 0.01
+  forecast_point_estimator: median
+
+diffusion:
+  beta_start: 0.0001
+  beta_end: 0.5
+  c_mask_prob: 0.0
+  cfg: false
+  channels: 64
+  ddim: true
+  ddim_mode: standard
+  ddim_eta: 0.0
+  ddim_x0_clip: 6.0
+  diffusion_embedding_dim: 64
+  is_linear: false
+  layers: 4
+  nheads: 4
+  noise_esti: false
+  num_steps: 50
+  pre_norm: false
+  sample_method: quad
+  sample_steps: 15
+  schedule: quad
+  dropout: 0.1
+  attn_drop: 0.05
+  time_weight: 0.1
+
+model:
+  decomp: false
+  featureemb: 16
+  is_unconditional: 0
+  llm: bert
+  norm_stdev_floor: 0.25
+  num_sample_features: 64
+  pattern_residual_diffusion: false
+  relative_size_emb_cat: false
+  segment_pattern_router: false
+  target_strategy: test
+  timeemb: 64
+  timestep_branch: false
+  timestep_emb_cat: true
+  use_external_anchor: true
+  with_texts: false

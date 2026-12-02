@@ -1,0 +1,35 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+.env.*
+# External data, weights and generated outputs
+data/
+datasets/
+Time-MMD*/
+bert-base-uncased/
+Qwen*/
+gpt2*/
+save/
+logs/
+results/
+models/
+checkpoints/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.pkl
+*.npy
+*.npz
+*.zip
+*.bundle
+# Experiment orchestration and archives
+scripts/
+archive/
+snapshots/
+tables/
+figures/
+paper/
+config/_*/
